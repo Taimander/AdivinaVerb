@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estudio de Verbos en Inglés</title>
+
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.06);
+      --card-2: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 10px 30px rgba(0,0,0,0.28);
+      --accent: #7aa2ff;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --neutral: rgba(255,255,255,0.08);
+      --focus: rgba(122,162,255,0.35);
+      --chip: rgba(255,255,255,0.10);
+      --btn: rgba(255,255,255,0.10);
+      --btnHover: rgba(255,255,255,0.14);
+      --btnPrimary: #7aa2ff;
+      --btnPrimaryHover: #5f8cff;
+    }
+    html[data-theme="light"]{
+      --bg: #f6f7fb;
+      --card: rgba(20, 30, 60, 0.05);
+      --card-2: rgba(20, 30, 60, 0.08);
+      --text: rgba(18, 24, 40, 0.92);
+      --muted: rgba(18, 24, 40, 0.68);
+      --border: rgba(18, 24, 40, 0.14);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --accent: #3457ff;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --neutral: rgba(18, 24, 40, 0.06);
+      --focus: rgba(52,87,255,0.22);
+      --chip: rgba(18, 24, 40, 0.08);
+      --btn: rgba(18, 24, 40, 0.08);
+      --btnHover: rgba(18, 24, 40, 0.12);
+      --btnPrimary: #3457ff;
+      --btnPrimaryHover: #2447ff;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(122,162,255,0.20), transparent 50%),
+        radial-gradient(1200px 700px at 85% 20%, rgba(34,197,94,0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+    }
+    html[data-theme="light"] body{
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(52,87,255,0.10), transparent 50%),
+        radial-gradient(1200px 700px at 85% 20%, rgba(22,163,74,0.08), transparent 55%),
+        var(--bg);
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 40px;
+      display: grid;
+      gap: 14px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--card), transparent);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .titleWrap{
+      display:flex;
+      flex-direction:column;
+      gap: 3px;
+      min-width: 0;
+    }
+    h1{
+      margin:0;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .subtitle{
+      margin:0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .topActions{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--text);
+      font-size: 13px;
+      user-select: none;
+    }
+    .toggle{
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      cursor: pointer;
+      outline: none;
+    }
+    .toggle:focus{ box-shadow: 0 0 0 4px var(--focus); }
+    .knob{
+      position:absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--text);
+      opacity: 0.9;
+      transition: transform 160ms ease;
+    }
+    html[data-theme="light"] .knob{
+      background: rgba(18, 24, 40, 0.92);
+      opacity: 0.85;
+    }
+    .toggle[data-on="true"] .knob{ transform: translateX(20px); }
+
+    .card{
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--card), transparent);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      padding: 14px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+
+    .row{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn{
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 90ms ease, background 120ms ease;
+    }
+    .btn:hover{ background: var(--btnHover); }
+    .btn:active{ transform: translateY(1px); }
+    .btn:disabled{ opacity: 0.55; cursor: not-allowed; }
+
+    .btnPrimary{
+      border-color: transparent;
+      background: var(--btnPrimary);
+      color: white;
+    }
+    .btnPrimary:hover{ background: var(--btnPrimaryHover); }
+
+    .btnDanger{
+      border-color: transparent;
+      background: rgba(239,68,68,0.16);
+      color: var(--text);
+    }
+    html[data-theme="light"] .btnDanger{ background: rgba(220,38,38,0.12); }
+
+    label{
+      font-size: 13px;
+      color: var(--muted);
+      display:block;
+      margin-bottom: 6px;
+    }
+    input[type="file"]{
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: var(--neutral);
+      color: var(--text);
+    }
+    input[type="text"]{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--neutral);
+      color: var(--text);
+      outline: none;
+      font-size: 15px;
+    }
+    input[type="text"]:focus{
+      box-shadow: 0 0 0 4px var(--focus);
+      border-color: transparent;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat{
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      min-width: 0;
+    }
+    .stat .k{
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stat .v{
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prompt{ display:grid; gap: 10px; }
+    .questionBox{
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      display:grid;
+      gap: 6px;
+    }
+    .qTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .qTitle{
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+    }
+    .qMeta{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip);
+      color: var(--muted);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .resultBox{
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      display:none;
+      gap: 8px;
+    }
+    .resultBox.show{ display:grid; }
+    .resultLine{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      flex-wrap: wrap;
+    }
+    .mark{
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1;
+      width: 22px;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+    .good{ color: var(--good); }
+    .bad{ color: var(--bad); }
+
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0);
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    th{
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      background: var(--card-2);
+    }
+    tr:last-child td{ border-bottom: none; }
+
+    .rowGood{ background: rgba(34,197,94,0.10); }
+    .rowBad{ background: rgba(239,68,68,0.10); }
+    .rowNeutral{ background: rgba(255,255,255,0.00); }
+    html[data-theme="light"] .rowNeutral{ background: rgba(0,0,0,0.00); }
+
+    .footerNote{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .hidden{ display:none !important; }
+
+    @media (max-width: 900px){
+      .grid2{ grid-template-columns: 1fr; }
+      .stats{ grid-template-columns: 1fr; }
+      header{ align-items: flex-start; }
+      .topActions{ justify-content: flex-start; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="titleWrap">
+        <h1>Aplicación para estudiar verbos en inglés</h1>
+        <p class="subtitle">Sube tu <strong>lista.csv</strong> y completa <strong>todas</strong> las combinaciones (verbo × 5 preguntas).</p>
+      </div>
+
+      <div class="topActions">
+        <div class="pill" title="Usa tu preferencia y puedes cambiarlo aquí">
+          <span id="themeLabel">Modo oscuro</span>
+          <button id="themeToggle" class="toggle" type="button" aria-label="Cambiar modo" data-on="true">
+            <span class="knob"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cargar CSV -->
+    <section id="uploadCard" class="card">
+      <div class="grid2">
+        <div>
+          <label for="csvFile">Sube tu archivo CSV (estructura: Infinitive, Present, Past, Past Participle, Gerund, In Spanish)</label>
+          <input id="csvFile" type="file" accept=".csv,text/csv" />
+          <p class="hint" style="margin:10px 0 0;">
+            Encabezados esperados:
+            <br><code>Infinitive,Present,Past,Past Participle,Gerund,In Spanish</code>
+          </p>
+        </div>
+
+        <div>
+          <label>Controles</label>
+          <div class="row">
+            <button id="startBtn" class="btn btnPrimary" type="button" disabled>Iniciar ronda</button>
+            <button id="resetBtn" class="btn" type="button" disabled>Reiniciar</button>
+          </div>
+          <p id="fileStatus" class="hint" style="margin:10px 0 0;">Aún no has cargado un archivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zona de ronda -->
+    <section id="roundCard" class="card hidden">
+      <div class="grid2">
+        <div class="prompt">
+          <div class="questionBox">
+            <div class="qTop">
+              <div style="min-width:0;">
+                <p class="qMeta" style="margin:0 0 4px;">Verbo (infinitivo)</p>
+                <p id="infinitiveText" class="qTitle" style="margin:0;">—</p>
+              </div>
+              <span id="askTag" class="tag">Pregunta</span>
+            </div>
+            <p id="questionText" class="qMeta" style="margin:0;">—</p>
+          </div>
+
+          <div>
+            <label for="answerInput">Tu respuesta</label>
+            <input id="answerInput" type="text" placeholder="Escribe aquí..." autocomplete="off" />
+            <p class="hint" style="margin:8px 0 0;">
+              La respuesta no distingue mayúsculas/minúsculas. Se ignoran espacios extra.
+            </p>
+          </div>
+
+          <div class="row">
+            <button id="checkBtn" class="btn btnPrimary" type="button">Calificar</button>
+            <button id="nextBtn" class="btn" type="button" disabled>Siguiente</button>
+            <button id="finishBtn" class="btn btnDanger" type="button">Terminar ronda</button>
+          </div>
+
+          <div id="resultBox" class="resultBox">
+            <div class="resultLine">
+              <div id="mark" class="mark"> </div>
+              <div style="min-width:0;">
+                <div id="resultSummary" style="font-weight:800;">—</div>
+                <div id="resultDetails" class="hint" style="margin-top:4px;">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stats">
+            <div class="stat">
+              <div class="k">Progreso</div>
+              <div class="v" id="progressStat">0 / 0</div>
+            </div>
+            <div class="stat">
+              <div class="k">Aciertos</div>
+              <div class="v" id="correctStat">0</div>
+            </div>
+            <div class="stat">
+              <div class="k">Pendientes</div>
+              <div class="v" id="remainingStat">0</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;" class="footerNote">
+            <div><strong>Reglas de la ronda:</strong></div>
+            <ul style="margin:8px 0 0 18px; padding:0;">
+              <li>Se generan todas las combinaciones: <strong>(cada verbo × 5 preguntas)</strong>.</li>
+              <li>Las preguntas salen en orden aleatorio (sin repetir combinaciones).</li>
+              <li>Al terminar, verás porcentaje y tabla (verde correcto, rojo incorrecto, blanco no realizado).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados -->
+    <section id="resultsCard" class="card hidden">
+      <div class="grid2">
+        <div>
+          <h2 style="margin:0 0 10px; font-size: 18px;">Resultados de la ronda</h2>
+          <div class="stats" style="grid-template-columns: 1fr 1fr;">
+            <div class="stat">
+              <div class="k">Porcentaje de aciertos</div>
+              <div class="v" id="scorePct">0%</div>
+            </div>
+            <div class="stat">
+              <div class="k">Resumen</div>
+              <div class="v" id="scoreSummary">0 bien, 0 mal, 0 sin responder</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button id="newRoundBtn" class="btn btnPrimary" type="button">Nueva ronda (mezclar)</button>
+            <button id="backToUploadBtn" class="btn" type="button">Cambiar archivo</button>
+          </div>
+
+          <p class="footerNote" style="margin-top:10px;">
+            Verde: correcto. Rojo: incorrecto. Blanco: no realizado (cuando terminaste antes).
+          </p>
+        </div>
+
+        <div>
+          <h2 style="margin:0 0 10px; font-size: 18px;">Tabla</h2>
+          <div style="overflow:auto; max-height: 440px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Infinitive</th>
+                  <th>Pregunta</th>
+                  <th>Tu respuesta</th>
+                  <th>Correcta</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="footerNote">
+        <strong>Privacidad:</strong> el CSV se procesa localmente en tu navegador. No se sube a ningún servidor.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ----------------------------
+    // Utilidades
+    // ----------------------------
+    const $ = (id) => document.getElementById(id);
+
+    function normalize(str){
+      return (str ?? "")
+        .toString()
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function shuffle(array){
+      const a = array.slice();
+      for(let i=a.length-1; i>0; i--){
+        const j = Math.floor(Math.random() * (i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(s){
+      return (s ?? "").toString()
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    // ----------------------------
+    // Tema (oscuro/claro)
+    // - ahora se aplica al <html> para que afecte el fondo
+    // ----------------------------
+    const THEME_KEY = "verbStudyTheme";
+    const themeToggle = $("themeToggle");
+    const themeLabel = $("themeLabel");
+
+    function setTheme(theme){
+      document.documentElement.setAttribute("data-theme", theme);
+      const on = theme === "dark";
+      themeToggle.setAttribute("data-on", String(on));
+      themeLabel.textContent = on ? "Modo oscuro" : "Modo claro";
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    function initTheme(){
+      const saved = localStorage.getItem(THEME_KEY);
+      if(saved === "dark" || saved === "light"){
+        setTheme(saved);
+        return;
+      }
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(prefersDark ? "dark" : "light");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    initTheme();
+
+    // ----------------------------
+    // Estado
+    // ----------------------------
+    const fields = [
+      { key: "Present", label: "Present" },
+      { key: "Past", label: "Past" },
+      { key: "Past Participle", label: "Past Participle" },
+      { key: "Gerund", label: "Gerund" },
+      { key: "In Spanish", label: "In Spanish" }
+    ];
+
+    let verbs = [];           // filas del CSV
+    let questions = [];       // lista de preguntas: { verbIdx, fieldKey, fieldLabel }
+    let qIndex = 0;           // índice de pregunta actual
+    let roundActive = false;
+
+    // resultados por pregunta (mismo largo que questions):
+    // { verbIdx, fieldKey, fieldLabel, userAnswer, correctAnswer, status: "correct"|"wrong"|"unanswered" }
+    let qResults = [];
+
+    // ----------------------------
+    // Elementos UI
+    // ----------------------------
+    const uploadCard = $("uploadCard");
+    const roundCard = $("roundCard");
+    const resultsCard = $("resultsCard");
+
+    const csvFile = $("csvFile");
+    const startBtn = $("startBtn");
+    const resetBtn = $("resetBtn");
+    const fileStatus = $("fileStatus");
+
+    const infinitiveText = $("infinitiveText");
+    const askTag = $("askTag");
+    const questionText = $("questionText");
+    const answerInput = $("answerInput");
+    const checkBtn = $("checkBtn");
+    const nextBtn = $("nextBtn");
+    const finishBtn = $("finishBtn");
+
+    const resultBox = $("resultBox");
+    const mark = $("mark");
+    const resultSummary = $("resultSummary");
+    const resultDetails = $("resultDetails");
+
+    const progressStat = $("progressStat");
+    const correctStat = $("correctStat");
+    const remainingStat = $("remainingStat");
+
+    const scorePct = $("scorePct");
+    const scoreSummary = $("scoreSummary");
+    const resultsTbody = $("resultsTbody");
+
+    const newRoundBtn = $("newRoundBtn");
+    const backToUploadBtn = $("backToUploadBtn");
+
+    // ----------------------------
+    // CSV
+    // ----------------------------
+    function validateRow(row){
+      const required = ["Infinitive", "Present", "Past", "Past Participle", "Gerund", "In Spanish"];
+      for(const k of required){
+        if(!(k in row)) return false;
+      }
+      if(!normalize(row["Infinitive"])) return false;
+      return true;
+    }
+
+    function loadCsvFile(file){
+      fileStatus.textContent = "Leyendo archivo…";
+      startBtn.disabled = true;
+      resetBtn.disabled = false;
+
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        dynamicTyping: false,
+        complete: (res) => {
+          const data = Array.isArray(res.data) ? res.data : [];
+          const cleaned = data
+            .map(r => {
+              const obj = {};
+              for(const key in r){
+                const k = (key ?? "").toString().trim();
+                obj[k] = (r[key] ?? "").toString().trim();
+              }
+              return obj;
+            })
+            .filter(validateRow);
+
+          if(cleaned.length === 0){
+            verbs = [];
+            fileStatus.textContent = "No se encontró contenido válido. Verifica encabezados y filas.";
+            startBtn.disabled = true;
+            return;
+          }
+
+          verbs = cleaned;
+          fileStatus.textContent = `Archivo cargado: ${file.name} · Verbos válidos: ${verbs.length} · Preguntas por ronda: ${verbs.length * fields.length}`;
+          startBtn.disabled = false;
+        },
+        error: (err) => {
+          verbs = [];
+          fileStatus.textContent = "Error al leer el archivo CSV.";
+          startBtn.disabled = true;
+          console.error(err);
+        }
+      });
+    }
+
+    csvFile.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if(!f){
+        verbs = [];
+        fileStatus.textContent = "Aún no has cargado un archivo.";
+        startBtn.disabled = true;
+        resetBtn.disabled = true;
+        return;
+      }
+      loadCsvFile(f);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      verbs = [];
+      questions = [];
+      qResults = [];
+      qIndex = 0;
+      roundActive = false;
+
+      csvFile.value = "";
+      fileStatus.textContent = "Aún no has cargado un archivo.";
+      startBtn.disabled = true;
+      resetBtn.disabled = true;
+
+      uploadCard.classList.remove("hidden");
+      roundCard.classList.add("hidden");
+      resultsCard.classList.add("hidden");
+
+      clearCheckUI();
+      updateStats();
+    });
+
+    // ----------------------------
+    // Ronda: ahora verbo × 5 combinaciones
+    // ----------------------------
+    function buildQuestions(){
+      const list = [];
+      for(let verbIdx = 0; verbIdx < verbs.length; verbIdx++){
+        for(const f of fields){
+          list.push({ verbIdx, fieldKey: f.key, fieldLabel: f.label });
+        }
+      }
+      return shuffle(list);
+    }
+
+    function startRound(){
+      if(!verbs.length) return;
+
+      questions = buildQuestions();
+      qIndex = 0;
+
+      qResults = questions.map(q => ({
+        verbIdx: q.verbIdx,
+        fieldKey: q.fieldKey,
+        fieldLabel: q.fieldLabel,
+        userAnswer: "",
+        correctAnswer: "",
+        status: "unanswered"
+      }));
+
+      roundActive = true;
+
+      uploadCard.classList.add("hidden");
+      resultsCard.classList.add("hidden");
+      roundCard.classList.remove("hidden");
+
+      showCurrentQuestion();
+    }
+
+    function clearCheckUI(){
+      resultBox.classList.remove("show");
+      mark.textContent = "";
+      mark.className = "mark";
+      resultSummary.textContent = "—";
+      resultDetails.textContent = "—";
+    }
+
+    function updateStats(){
+      const total = questions.length || (verbs.length * fields.length);
+      const answered = qResults.filter(r => r.status !== "unanswered").length;
+      const correct = qResults.filter(r => r.status === "correct").length;
+      const remaining = total - answered;
+
+      progressStat.textContent = `${answered} / ${total}`;
+      correctStat.textContent = `${correct}`;
+      remainingStat.textContent = `${remaining}`;
+    }
+
+    function showCurrentQuestion(){
+      clearCheckUI();
+      nextBtn.disabled = true;
+      checkBtn.disabled = false;
+
+      if(qIndex >= questions.length){
+        finishRound();
+        return;
+      }
+
+      const q = questions[qIndex];
+      const v = verbs[q.verbIdx];
+
+      infinitiveText.textContent = v["Infinitive"] || "—";
+      askTag.textContent = `Pregunta: ${q.fieldLabel}`;
+      questionText.textContent = `Escribe el valor de "${q.fieldLabel}" para el verbo "${v["Infinitive"]}".`;
+
+      answerInput.value = "";
+      answerInput.focus();
+
+      updateStats();
+    }
+
+    function checkAnswer(){
+      if(!roundActive) return;
+      if(qIndex >= questions.length) return;
+
+      const q = questions[qIndex];
+      const v = verbs[q.verbIdx];
+
+      const correct = (v[q.fieldKey] ?? "").toString().trim();
+      const user = (answerInput.value ?? "").toString().trim();
+      const ok = normalize(user) === normalize(correct);
+
+      qResults[qIndex].userAnswer = user;
+      qResults[qIndex].correctAnswer = correct;
+      qResults[qIndex].status = ok ? "correct" : "wrong";
+
+      resultBox.classList.add("show");
+      mark.textContent = ok ? "✅" : "❌";
+      mark.classList.toggle("good", ok);
+      mark.classList.toggle("bad", !ok);
+
+      if(ok){
+        resultSummary.textContent = "Correcto";
+        resultDetails.textContent = `Pregunta: ${q.fieldLabel} · Tu respuesta: "${user}"`;
+      }else{
+        resultSummary.textContent = "Incorrecto";
+        resultDetails.textContent = `Pregunta: ${q.fieldLabel} · Tu respuesta: "${user}" · Correcta: "${correct}"`;
+      }
+
+      checkBtn.disabled = true;
+      nextBtn.disabled = false;
+
+      updateStats();
+    }
+
+    function nextQuestion(){
+      if(!roundActive) return;
+      if(qIndex >= questions.length) return;
+
+      qIndex += 1;
+      showCurrentQuestion();
+    }
+
+    function finishRound(){
+      roundActive = false;
+
+      const total = questions.length;
+      const correct = qResults.filter(r => r.status === "correct").length;
+      const wrong = qResults.filter(r => r.status === "wrong").length;
+      const unanswered = qResults.filter(r => r.status === "unanswered").length;
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      scorePct.textContent = `${pct}%`;
+      scoreSummary.textContent = `${correct} bien, ${wrong} mal, ${unanswered} sin responder`;
+
+      resultsTbody.innerHTML = "";
+      qResults.forEach((r, i) => {
+        const v = verbs[r.verbIdx];
+        const inf = v["Infinitive"] ?? "";
+
+        const tr = document.createElement("tr");
+        if(r.status === "correct") tr.className = "rowGood";
+        else if(r.status === "wrong") tr.className = "rowBad";
+        else tr.className = "rowNeutral";
+
+        const statusText = r.status === "correct" ? "Correcto" : (r.status === "wrong" ? "Incorrecto" : "No realizado");
+
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${escapeHtml(inf)}</td>
+          <td>${escapeHtml(r.fieldLabel)}</td>
+          <td>${escapeHtml(r.userAnswer)}</td>
+          <td>${escapeHtml(r.correctAnswer || (v[r.fieldKey] ?? ""))}</td>
+          <td>${escapeHtml(statusText)}</td>
+        `;
+        resultsTbody.appendChild(tr);
+      });
+
+      roundCard.classList.add("hidden");
+      resultsCard.classList.remove("hidden");
+
+      clearCheckUI();
+      updateStats();
+    }
+
+    // ----------------------------
+    // Eventos
+    // ----------------------------
+    startBtn.addEventListener("click", startRound);
+
+    checkBtn.addEventListener("click", checkAnswer);
+    nextBtn.addEventListener("click", nextQuestion);
+
+    finishBtn.addEventListener("click", () => {
+      finishRound();
+    });
+
+    answerInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter"){
+        e.preventDefault();
+        if(!checkBtn.disabled) checkAnswer();
+        else if(!nextBtn.disabled) nextQuestion();
+      }
+    });
+
+    newRoundBtn.addEventListener("click", () => {
+      if(!verbs.length){
+        uploadCard.classList.remove("hidden");
+        resultsCard.classList.add("hidden");
+        return;
+      }
+      startRound();
+    });
+
+    backToUploadBtn.addEventListener("click", () => {
+      roundActive = false;
+      questions = [];
+      qResults = [];
+      qIndex = 0;
+
+      uploadCard.classList.remove("hidden");
+      roundCard.classList.add("hidden");
+      resultsCard.classList.add("hidden");
+
+      clearCheckUI();
+      startBtn.disabled = !verbs.length;
+      resetBtn.disabled = false;
+      updateStats();
+    });
+
+    // init stats in case of reset
+    updateStats();
+  </script>
+</body>
+</html>
